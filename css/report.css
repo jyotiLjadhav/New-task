@@ -1,0 +1,123 @@
+.report-page {
+  background: white;
+  color: #1d2a34;
+  border: 1px solid #dce4ea;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 25px rgba(16, 30, 46, 0.08);
+  page-break-after: always;
+  break-inside: avoid;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #155d96;
+  margin-bottom: 18px;
+}
+
+.report-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.report-brand img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+}
+
+.report-brand h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  color: #183142;
+}
+
+.report-brand p {
+  margin: 0;
+  color: #5f7485;
+  font-size: 0.9rem;
+}
+
+.report-meta {
+  text-align: right;
+  font-size: 0.9rem;
+  color: #475a69;
+}
+
+.report-meta strong {
+  display: block;
+  color: #183142;
+  margin-top: 2px;
+}
+
+.report-section {
+  margin-bottom: 16px;
+  page-break-inside: avoid;
+}
+
+.report-section h4 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #155d96;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  font-size: 0.95rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.detail-label {
+  color: #5f7485;
+}
+
+.detail-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+.summary-box {
+  background: #f7fbff;
+  border: 1px solid #e0ebf6;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.signature-box {
+  margin-top: 24px;
+  border-top: 1px solid #dce4ea;
+  padding-top: 16px;
+}
+
+.signature-line {
+  height: 48px;
+  border-bottom: 1px solid #183142;
+  margin-top: 20px;
+  width: 240px;
+}
+
+.report-footer {
+  margin-top: 20px;
+  font-size: 0.87rem;
+  color: #5f7485;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #e8eef3;
+}

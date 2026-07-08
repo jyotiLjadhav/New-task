@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Worker Progress Report Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/report.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+  </head>
+  <body>
+    <section id="dashboard" class="dashboard">
+      <div class="dashboard-card">
+        <img src="assets/logo.svg" alt="Application Logo" class="dashboard-logo" />
+        <h1>Worker Progress Report Generator</h1>
+        <p>
+          Create a polished three-page A4 report for worker recovery, treatment,
+          pain levels, and return-to-work progress.
+        </p>
+        <button id="startBtn" type="button">Create Report</button>
+      </div>
+    </section>
+
+    <main id="app" class="app hidden">
+      <section class="form-panel">
+        <div class="panel-heading">
+          <h2>Worker Information Form</h2>
+          <p>Complete the form to generate the printable report preview.</p>
+        </div>
+
+        <form id="workerForm" novalidate>
+          <section class="form-section">
+            <h3>Section A — Worker Details</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="workerName">Worker Name</label>
+                <input id="workerName" name="workerName" type="text" required />
+                <small class="error" data-error-for="workerName"></small>
+              </div>
+              <div class="field">
+                <label for="workerId">Worker App ID</label>
+                <input id="workerId" name="workerId" type="text" required />
+                <small class="error" data-error-for="workerId"></small>
+              </div>
+              <div class="field">
+                <label for="claimNumber">Claim Number</label>
+                <input id="claimNumber" name="claimNumber" type="text" required />
+                <small class="error" data-error-for="claimNumber"></small>
+              </div>
+              <div class="field">
+                <label for="submittedDate">Submission Date</label>
+                <input id="submittedDate" name="submittedDate" type="date" required />
+                <small class="error" data-error-for="submittedDate"></small>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3>Section B — Return to Work</h3>
+            <div class="field-inline">
+              <label>Returned to Work?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="returnedToWork" value="yes" /> Yes</label>
+                <label><input type="radio" name="returnedToWork" value="no" checked /> No</label>
+              </div>
+            </div>
+
+            <div id="returnDetails" class="conditional-block hidden">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="returnDate">Return Date</label>
+                  <input id="returnDate" name="returnDate" type="date" />
+                </div>
+                <div class="field">
+                  <label for="dutyType">Duty Type</label>
+                  <input id="dutyType" name="dutyType" type="text" />
+                </div>
+                <div class="field">
+                  <label for="hoursType">Hours Type</label>
+                  <input id="hoursType" name="hoursType" type="text" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="expectedReturnDate">Expected Return Date</label>
+                <input id="expectedReturnDate" name="expectedReturnDate" type="date" />
+              </div>
+              <div class="field">
+                <label for="employerContact">Employer Contact</label>
+                <input id="employerContact" name="employerContact" type="text" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="returnConcerns">Return Concerns</label>
+              <textarea id="returnConcerns" name="returnConcerns" rows="3"></textarea>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3>Section C — Recovery</h3>
+            <div class="field-inline">
+              <label>Recovery Status</label>
+              <div class="radio-group">
+                <label><input type="radio" name="recoveryStatus" value="fullyRecovered" checked /> Fully Recovered</label>
+                <label><input type="radio" name="recoveryStatus" value="notFullyRecovered" /> Not Fully Recovered</label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="recoveryComments">Recovery Comments</label>
+              <textarea id="recoveryComments" name="recoveryComments" rows="3"></textarea>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3>Section D — Pain Scale</h3>
+            <div class="field">
+              <label for="painLevel">Pain Level: <strong id="painValue">5</strong></label>
+              <input id="painLevel" name="painLevel" type="range" min="1" max="10" value="5" />
+              <div class="range-labels"><span>1</span><span>10</span></div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3>Section E — Medical Treatment</h3>
+            <div class="field-inline">
+              <label>Continue Treatment?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="continueTreatment" value="yes" /> Yes</label>
+                <label><input type="radio" name="continueTreatment" value="no" checked /> No</label>
+              </div>
+            </div>
+
+            <div id="treatmentDetails" class="conditional-block hidden">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="providerName">Provider Name</label>
+                  <input id="providerName" name="providerName" type="text" />
+                </div>
+                <div class="field">
+                  <label for="providerType">Provider Type</label>
+                  <input id="providerType" name="providerType" type="text" />
+                </div>
+                <div class="field">
+                  <label for="medication">Medication</label>
+                  <input id="medication" name="medication" type="text" />
+                </div>
+                <div class="field">
+                  <label for="lastVisit">Last Visit</label>
+                  <input id="lastVisit" name="lastVisit" type="date" />
+                </div>
+                <div class="field">
+                  <label for="nextVisit">Next Visit</label>
+                  <input id="nextVisit" name="nextVisit" type="date" />
+                </div>
+                <div class="field">
+                  <label for="frequency">Frequency</label>
+                  <input id="frequency" name="frequency" type="text" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3>Section F — Home Exercise</h3>
+            <div class="field-inline">
+              <label>Doing Home Exercise?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="doingExercise" value="yes" /> Yes</label>
+                <label><input type="radio" name="doingExercise" value="no" checked /> No</label>
+              </div>
+            </div>
+
+            <div id="exerciseDetails" class="conditional-block hidden">
+              <div class="field">
+                <label for="exerciseList">Exercise List</label>
+                <textarea id="exerciseList" name="exerciseList" rows="4" placeholder="Walking&#10;Stretching&#10;Shoulder Rotation"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3>Section G — Additional Information</h3>
+            <div class="field">
+              <label for="additionalInformation">Additional Notes</label>
+              <textarea id="additionalInformation" name="additionalInformation" rows="4"></textarea>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <button type="button" id="generateBtn">Generate Report</button>
+            <button type="button" id="resetBtn" class="secondary">Reset Form</button>
+            <button type="button" id="sampleBtn" class="secondary">Load Sample Data</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="preview-panel">
+        <div class="panel-heading">
+          <h2>Report Preview</h2>
+          <p>Print or export this report as a PDF once the content is ready.</p>
+          <button id="printBtn" type="button" class="secondary">Print / Save PDF</button>
+        </div>
+        <div id="reportPreview" class="report-preview"></div>
+      </section>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/reportGenerator.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
